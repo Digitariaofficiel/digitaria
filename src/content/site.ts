@@ -157,6 +157,15 @@ export const projects: Project[] = [
     url: "https://parking-ruchonnet-gare.ch",
     services: ["Création de site", "Responsive", "Mise en ligne"],
   },
+  {
+    name: "Color-Centre",
+    category: "Peintures & fournitures artistiques",
+    description:
+      "Deux magasins, Granges-Paccot et Bulle, réunis sur un site coloré qui met en avant le conseil et les teintes sur mesure.",
+    image: "/projet-colorcentre.webp",
+    url: "https://colorcentre.ch",
+    services: ["Création de site", "Responsive", "SEO local"],
+  },
 ];
 
 export const process = [

@@ -49,7 +49,7 @@ export function Work() {
           </Reveal>
 
           {rest.map((p) => (
-            <ProjectCard key={p.name} project={p} className="lg:col-span-6" />
+            <ProjectCard key={p.name} project={p} className={rest.length % 3 === 0 ? "lg:col-span-4" : "lg:col-span-6"} />
           ))}
         </div>
       </div>
@@ -84,8 +84,8 @@ function ProjectCard({ project: p, large = false, className }: { project: Projec
       </div>
       <div
         className={cn(
-          "flex flex-1 flex-col gap-5 p-6 text-white sm:flex-row sm:items-end sm:justify-between",
-          large ? "sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-9" : "sm:p-8",
+          "flex flex-1 flex-col gap-5 p-6 text-white",
+          large ? "sm:absolute sm:inset-x-0 sm:bottom-0 sm:flex-row sm:items-end sm:justify-between sm:p-9" : "justify-between sm:p-8",
         )}
       >
         <div>
@@ -100,7 +100,7 @@ function ProjectCard({ project: p, large = false, className }: { project: Projec
           <p className="mt-1 text-sm text-white/55">{p.category}</p>
           <p className="mt-2 max-w-md text-[15px] text-white/70">{p.description}</p>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-3 self-start rounded-btn bg-white py-1.5 pr-1.5 pl-5 text-[15px] font-medium text-ink sm:self-auto">
+        <span className={cn("inline-flex shrink-0 items-center gap-3 self-start rounded-btn bg-white py-1.5 pr-1.5 pl-5 text-[15px] font-medium text-ink", large && "sm:self-auto")}>
           <RollText>Voir le site</RollText>
           <ArrowBox className="bg-blue text-white" />
         </span>
