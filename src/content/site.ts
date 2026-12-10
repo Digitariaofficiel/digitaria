@@ -139,6 +139,24 @@ export const projects: Project[] = [
     url: "https://cutsbyimg.ch",
     services: ["Création de site", "Responsive", "Mise en ligne"],
   },
+  {
+    name: "Nutrisanté",
+    category: "Cabinet de nutrition & santé",
+    description:
+      "Un site vitrine doux et rassurant qui présente l'approche du cabinet et facilite la prise de contact.",
+    image: "/projet-nutrisante.webp",
+    url: "https://lmnutrisante.ch",
+    services: ["Création de site", "Responsive", "SEO local"],
+  },
+  {
+    name: "Parking Ruchonnet",
+    category: "Parking privé & motos d'occasion",
+    description:
+      "Prestations, horaires, motos vintage disponibles et accès : tout ce qu'il faut savoir, en un coup d'œil.",
+    image: "/projet-ruchonnet.webp",
+    url: "https://parking-ruchonnet-gare.ch",
+    services: ["Création de site", "Responsive", "Mise en ligne"],
+  },
 ];
 
 export const process = [
@@ -199,9 +217,15 @@ export const testimonials: { quote: string; name: string; role: string }[] = [
     role: "Cabinet de nutrition",
   },
   {
+    quote:
+      "L'agence Digitaria est disponible et très professionnelle. Je suis satisfait de mon site et de l'efficacité de leur travail, pour un rendu final en peu de temps.",
+    name: "CUTSBYIMG",
+    role: "Salon de coiffure",
+  },
+  {
     quote: "Sympathique, professionnel, respecte les délais. Très satisfait de ses prestations.",
-    name: "Christophe Picasso",
-    role: "Parking privé & motos d'occasion",
+    name: "Parking Ruchonnet",
+    role: "Ch. Picasso · Parking & motos d'occasion",
   },
 ];
 

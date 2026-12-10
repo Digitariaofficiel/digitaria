@@ -20,7 +20,9 @@ export function Testimonials() {
                 delay={i * 0.1}
                 className={cn(
                   "relative flex flex-col justify-between gap-10 overflow-hidden rounded-panel p-8 sm:p-10",
-                  featured ? "bg-blue text-white lg:col-span-7" : "border border-line bg-white lg:col-span-5",
+                  featured
+                    ? cn("bg-blue text-white lg:col-span-7", testimonials.length > 2 && "lg:row-span-2")
+                    : "border border-line bg-white lg:col-span-5",
                 )}
               >
                 <span

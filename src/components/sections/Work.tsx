@@ -2,18 +2,15 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { projects } from "@/content/site";
+import { projects, type Project } from "@/content/site";
+import { cn } from "@/lib/cn";
 import { ArrowBox, RollText } from "@/components/ui/Button";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Work() {
-  const p = projects[0];
-  const ref = useRef<HTMLAnchorElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const clip = useTransform(scrollYProgress, [0, 0.35], ["inset(8% 6% 8% 6% round 32px)", "inset(0% 0% 0% 0% round 32px)"]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1.15, 1]);
+  const [first, ...rest] = projects;
 
   return (
     <section id="realisations" className="section-y">
@@ -27,42 +24,7 @@ export function Work() {
         </div>
 
         <div className="mt-14 grid gap-5 lg:mt-20 lg:grid-cols-12">
-          <motion.a
-            ref={ref}
-            href={p.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ clipPath: clip }}
-            className="group relative flex flex-col overflow-hidden rounded-panel bg-ink lg:col-span-8"
-          >
-            <div className="relative aspect-[16/11] overflow-hidden sm:aspect-[16/10]">
-              <motion.img
-                src={p.image}
-                alt={`Aperçu du site ${p.name}`}
-                style={{ scale }}
-                loading="lazy"
-                className="absolute inset-0 size-full object-cover object-top transition-[filter] duration-700 group-hover:brightness-110"
-              />
-              <div className="absolute inset-0 hidden bg-gradient-to-t from-ink/90 via-ink/10 to-transparent sm:block" />
-            </div>
-            <div className="flex flex-col gap-5 p-6 text-white sm:absolute sm:inset-x-0 sm:bottom-0 sm:flex-row sm:items-end sm:justify-between sm:p-9">
-              <div>
-                <div className="flex flex-wrap gap-2">
-                  {p.services.map((s) => (
-                    <span key={s} className="rounded-full bg-white/10 px-3 py-1 text-xs backdrop-blur">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-                <h3 className="mt-4 text-4xl tracking-tight sm:text-5xl">{p.name}</h3>
-                <p className="mt-2 max-w-md text-[15px] text-white/70">{p.description}</p>
-              </div>
-              <span className="inline-flex items-center gap-3 self-start rounded-btn bg-white py-1.5 pr-1.5 pl-5 text-[15px] font-medium text-ink sm:self-auto">
-                <RollText>Voir le site</RollText>
-                <ArrowBox className="bg-blue text-white" />
-              </span>
-            </div>
-          </motion.a>
+          {first && <ProjectCard project={first} large className="lg:col-span-8" />}
 
           <Reveal delay={0.15} className="lg:col-span-4">
             <a
@@ -85,8 +47,64 @@ export function Work() {
               </div>
             </a>
           </Reveal>
+
+          {rest.map((p) => (
+            <ProjectCard key={p.name} project={p} className="lg:col-span-6" />
+          ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function ProjectCard({ project: p, large = false, className }: { project: Project; large?: boolean; className?: string }) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const clip = useTransform(scrollYProgress, [0, 0.35], ["inset(8% 6% 8% 6% round 32px)", "inset(0% 0% 0% 0% round 32px)"]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1.15, 1]);
+
+  return (
+    <motion.a
+      ref={ref}
+      href={p.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{ clipPath: clip }}
+      className={cn("group relative flex flex-col overflow-hidden rounded-panel bg-ink", className)}
+    >
+      <div className={cn("relative overflow-hidden", large ? "aspect-[16/11] sm:aspect-[16/10]" : "aspect-[16/9]")}>
+        <motion.img
+          src={p.image}
+          alt={`Aperçu du site ${p.name}`}
+          style={{ scale }}
+          loading="lazy"
+          className="absolute inset-0 size-full object-cover object-top transition-[filter] duration-700 group-hover:brightness-110"
+        />
+        {large && <div className="absolute inset-0 hidden bg-gradient-to-t from-ink/90 via-ink/10 to-transparent sm:block" />}
+      </div>
+      <div
+        className={cn(
+          "flex flex-1 flex-col gap-5 p-6 text-white sm:flex-row sm:items-end sm:justify-between",
+          large ? "sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-9" : "sm:p-8",
+        )}
+      >
+        <div>
+          <div className="flex flex-wrap gap-2">
+            {p.services.map((s) => (
+              <span key={s} className="rounded-full bg-white/10 px-3 py-1 text-xs backdrop-blur">
+                {s}
+              </span>
+            ))}
+          </div>
+          <h3 className={cn("mt-4 tracking-tight", large ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl")}>{p.name}</h3>
+          <p className="mt-1 text-sm text-white/55">{p.category}</p>
+          <p className="mt-2 max-w-md text-[15px] text-white/70">{p.description}</p>
+        </div>
+        <span className="inline-flex shrink-0 items-center gap-3 self-start rounded-btn bg-white py-1.5 pr-1.5 pl-5 text-[15px] font-medium text-ink sm:self-auto">
+          <RollText>Voir le site</RollText>
+          <ArrowBox className="bg-blue text-white" />
+        </span>
+      </div>
+    </motion.a>
   );
 }
