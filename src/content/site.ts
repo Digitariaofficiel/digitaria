@@ -127,6 +127,8 @@ export type Project = {
   image: string;
   url: string;
   services: string[];
+  /** Site de démonstration (marque fictive) : affiche une petite mention « Concept ». */
+  concept?: boolean;
 };
 
 export const projects: Project[] = [
@@ -165,6 +167,16 @@ export const projects: Project[] = [
     image: "/projet-colorcentre.webp",
     url: "https://colorcentre.ch",
     services: ["Création de site", "Responsive", "SEO local"],
+  },
+  {
+    name: "Clairvoie",
+    category: "Auto-école",
+    description:
+      "Cours auto, moto et sensibilisation au centre-ville, avec tarifs clairs et réservation d'un cours en un clic.",
+    image: "/projet-clairvoie.webp",
+    url: "https://concept-autoecole.vercel.app",
+    services: ["Création de site", "Responsive", "Mise en ligne"],
+    concept: true,
   },
 ];
 

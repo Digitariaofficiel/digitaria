@@ -1,16 +1,19 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { projects, type Project } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { ArrowBox, RollText } from "@/components/ui/Button";
-import { ArrowUpRight } from "@/components/ui/Icons";
+import { ArrowUpRight, Plus } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Work() {
   const [first, ...rest] = projects;
+  const [expanded, setExpanded] = useState(false);
+  const visible = expanded ? rest : rest.slice(0, INITIAL_VISIBLE);
+  const hidden = rest.length - visible.length;
 
   return (
     <section id="realisations" className="section-y">
@@ -48,13 +51,43 @@ export function Work() {
             </a>
           </Reveal>
 
-          {rest.map((p) => (
-            <ProjectCard key={p.name} project={p} className={rest.length % 3 === 0 ? "lg:col-span-4" : "lg:col-span-6"} />
+          {visible.map((p, i) => (
+            <ProjectCard key={p.name} project={p} className={spanFor(i, visible.length)} />
           ))}
         </div>
+
+        {hidden > 0 && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setExpanded(true)}
+              className="group inline-flex items-center gap-3 rounded-btn border border-line bg-white py-1.5 pr-1.5 pl-5 text-[15px] font-medium text-ink transition-colors duration-300 hover:border-ink"
+            >
+              Voir plus de réalisations
+              <span className="grid size-10 place-items-center rounded-[9px] bg-ink text-white">
+                <Plus className="size-4.5 transition-transform duration-500 ease-out-expo group-hover:rotate-90" />
+              </span>
+              <span className="sr-only">({hidden} de plus)</span>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
+}
+
+/** Nombre de réalisations secondaires affichées avant le bouton « Voir plus ». */
+const INITIAL_VISIBLE = 6;
+
+/**
+ * Largeur (sur 12 colonnes) de la carte i parmi n : grille de 3 par rangée,
+ * en passant les dernières en 2 par rangée pour ne jamais laisser de trou.
+ */
+function spanFor(i: number, n: number) {
+  if (n === 1) return "lg:col-span-12";
+  const remainder = n % 3;
+  const wide = remainder === 1 ? 4 : remainder === 2 ? 2 : 0;
+  return i >= n - wide ? "lg:col-span-6" : "lg:col-span-4";
 }
 
 function ProjectCard({ project: p, large = false, className }: { project: Project; large?: boolean; className?: string }) {
@@ -97,7 +130,10 @@ function ProjectCard({ project: p, large = false, className }: { project: Projec
             ))}
           </div>
           <h3 className={cn("mt-4 tracking-tight", large ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl")}>{p.name}</h3>
-          <p className="mt-1 text-sm text-white/55">{p.category}</p>
+          <p className="mt-1 text-sm text-white/55">
+            {p.category}
+            {p.concept && <span className="text-white/40"> · Concept</span>}
+          </p>
           <p className="mt-2 max-w-md text-[15px] text-white/70">{p.description}</p>
         </div>
         <span className={cn("inline-flex shrink-0 items-center gap-3 self-start rounded-btn bg-white py-1.5 pr-1.5 pl-5 text-[15px] font-medium text-ink", large && "sm:self-auto")}>
